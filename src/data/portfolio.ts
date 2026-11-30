@@ -49,6 +49,7 @@ export const projects: Project[] = [
   {
     name: 'EventManagement',
     repository: 'https://github.com/Kailuu664/EventManagement',
+    demo: 'https://resulta-events.vercel.app',
     kind: 'Event management',
     summary: 'A web app for organizing events and coordinating registrations.',
     tools: ['Python', 'Django'],
