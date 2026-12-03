@@ -40,6 +40,7 @@ export const projects: Project[] = [
   {
     name: 'UDM DocTrack',
     repository: 'https://github.com/Kailuu664/DocTrack',
+    demo: 'https://resulta-doctrack.vercel.app',
     kind: 'Document management',
     summary: 'Helps university offices route, track, and find documents.',
     contribution: 'I built interfaces for routing, tracking, archiving, and searching documents.',
