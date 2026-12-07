@@ -1,5 +1,6 @@
 ---
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
 import { profile, projects } from '../data/portfolio';
 import LinkedInIcon from '../assets/contact-icons/linkedin.svg';
 import GitHubIcon from '../assets/contact-icons/github.svg';
@@ -120,6 +121,7 @@ const sections = [
         </footer>
       </main>
     </div>
+    <ProjectPreview />
     <script>
       const links = [...document.querySelectorAll<HTMLAnchorElement>('.section-nav a')];
       const sections = links

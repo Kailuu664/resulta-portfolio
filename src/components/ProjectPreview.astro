@@ -1,0 +1,34 @@
+<dialog class="project-image-dialog" aria-labelledby="project-image-title">
+  <header class="project-image-header">
+    <h2 id="project-image-title"></h2>
+    <form method="dialog">
+      <button class="button" type="submit" autofocus>Back to projects</button>
+    </form>
+  </header>
+  <img class="project-image" alt="" decoding="async" />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.project-image-dialog');
+  const title = dialog?.querySelector('h2');
+  const image = dialog?.querySelector('img');
+
+  if (dialog && title && image) {
+    let opener: HTMLButtonElement | undefined;
+
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-project-preview]')) {
+      const thumbnail = button.querySelector('img');
+      if (!thumbnail) continue;
+
+      button.addEventListener('click', () => {
+        opener = button;
+        title.textContent = button.dataset.projectPreview ?? '';
+        image.alt = thumbnail.alt;
+        image.src = thumbnail.currentSrc || thumbnail.src;
+        dialog.showModal();
+      });
+    }
+
+    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  }
+</script>

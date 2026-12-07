@@ -9,9 +9,9 @@ const { project } = Astro.props;
 ---
 
 <article class="project">
-  <a class="project-preview" href={project.thumbnail.src} aria-label={`Open the ${project.name} image`}>
+  <button class="project-preview" type="button" data-project-preview={project.name} aria-haspopup="dialog" aria-label={`Preview ${project.name} screenshot`}>
     <img src={project.thumbnail.src} alt={project.thumbnail.alt} width="960" height="540" loading="lazy" decoding="async" />
-  </a>
+  </button>
   <div>
     <h3>
       {project.repository ? (

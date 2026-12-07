@@ -24,7 +24,7 @@ export const projects: Project[] = [
     summary: 'A local chat app for reviewing code, drafting QA checks, and previewing file changes before applying them.',
     contribution: 'I built project scan approvals and added regression tests for chat recovery, scoped file access, and approved edits.',
     tools: ['Node.js', 'JavaScript', 'GitHub Actions'],
-    thumbnail: { src: '/projects/ai-harness.jpg', alt: 'AI Harness showing a proposed code change side by side with the original file' },
+    thumbnail: { src: '/projects/ai-harness.jpg', alt: 'AI Harness showing three QA checks for preventing duplicate saves' },
   },
   {
     name: 'StudyQuest',
