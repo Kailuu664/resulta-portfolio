@@ -13,7 +13,11 @@ const { project } = Astro.props;
     <img src={project.thumbnail.src} alt={project.thumbnail.alt} width="960" height="540" loading="lazy" decoding="async" />
   </a>
   <div>
-    <h3><a href={project.repository}>{project.name}<span class="sr-only"> on GitHub</span></a></h3>
+    <h3>
+      {project.repository ? (
+        <a href={project.repository}>{project.name}<span class="sr-only"> on GitHub</span></a>
+      ) : project.name}
+    </h3>
     <p class="project-kind">{project.kind}</p>
     <p class="project-summary">{project.summary}{project.contribution && ` ${project.contribution}`}</p>
     <ul class="tags" aria-label={`Tools and practices for ${project.name}`}>

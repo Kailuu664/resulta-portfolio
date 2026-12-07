@@ -8,7 +8,7 @@ export const profile = {
 
 export type Project = {
   name: string;
-  repository: string;
+  repository?: string;
   demo?: string;
   kind: string;
   summary: string;
@@ -18,6 +18,14 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    name: 'AI Harness',
+    kind: 'Developer and QA assistant',
+    summary: 'A local chat app for reviewing code, drafting QA checks, and previewing file changes before applying them.',
+    contribution: 'I built project scan approvals and added regression tests for chat recovery, scoped file access, and approved edits.',
+    tools: ['Node.js', 'JavaScript', 'GitHub Actions'],
+    thumbnail: { src: '/projects/ai-harness.jpg', alt: 'AI Harness showing a proposed code change side by side with the original file' },
+  },
   {
     name: 'StudyQuest',
     repository: 'https://github.com/Kailuu664/StudyQuest',
