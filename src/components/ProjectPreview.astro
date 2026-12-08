@@ -13,22 +13,49 @@
   const title = dialog?.querySelector('h2');
   const image = dialog?.querySelector('img');
 
-  if (dialog && title && image) {
-    let opener: HTMLButtonElement | undefined;
+  if (dialog && title && image && typeof dialog.showModal === 'function') {
+    const previews = new Map<string, HTMLAnchorElement>();
+    let opener: HTMLAnchorElement | undefined;
+    let returning = false;
 
-    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-project-preview]')) {
-      const thumbnail = button.querySelector('img');
-      if (!thumbnail) continue;
+    const showPreview = (link: HTMLAnchorElement) => {
+      const thumbnail = link.querySelector('img');
+      if (!thumbnail) return;
 
-      button.addEventListener('click', () => {
-        opener = button;
-        title.textContent = button.dataset.projectPreview ?? '';
-        image.alt = thumbnail.alt;
-        image.src = thumbnail.currentSrc || thumbnail.src;
-        dialog.showModal();
+      opener = link;
+      title.textContent = link.dataset.projectPreview ?? '';
+      image.alt = thumbnail.alt;
+      image.src = thumbnail.currentSrc || thumbnail.src;
+      if (!dialog.open) dialog.showModal();
+    };
+
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-project-preview]')) {
+      previews.set(link.href, link);
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        if (returning || dialog.open) return;
+        history.pushState({ projectPreview: link.href }, '', link.href);
+        showPreview(link);
       });
     }
 
-    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+    addEventListener('popstate', () => {
+      returning = false;
+      const link = history.state?.projectPreview === location.href ? previews.get(location.href) : undefined;
+      if (link) showPreview(link);
+      else if (dialog.open) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      opener?.focus({ preventScroll: true });
+      if (history.state?.projectPreview === location.href) {
+        returning = true;
+        history.back();
+      }
+    });
   }
 </script>

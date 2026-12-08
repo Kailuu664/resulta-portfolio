@@ -1,0 +1,32 @@
+---
+import { projects } from '../../data/portfolio';
+import '@fontsource-variable/dm-sans';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151922" />
+    <meta name="description" content={project.summary} />
+    <title>{project.name} screenshot | John Rey M. Resulta</title>
+  </head>
+  <body>
+    <main class="project-preview-page">
+      <header class="project-image-header">
+        <h1>{project.name}</h1>
+        <a class="button" href={`/#project-${project.slug}`}>Back to projects</a>
+      </header>
+      <img class="project-image" src={project.thumbnail.src} alt={project.thumbnail.alt} decoding="async" />
+      <p class="project-summary">{project.summary}</p>
+    </main>
+  </body>
+</html>

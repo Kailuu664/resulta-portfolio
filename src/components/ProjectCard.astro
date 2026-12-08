@@ -8,10 +8,11 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class="project">
-  <button class="project-preview" type="button" data-project-preview={project.name} aria-haspopup="dialog" aria-label={`Preview ${project.name} screenshot`}>
+<article class="project" id={`project-${project.slug}`} tabindex="-1">
+  <a class="project-preview" href={`/previews/${project.slug}/`} data-project-preview={project.name} aria-label={`Preview ${project.name} screenshot`}>
     <img src={project.thumbnail.src} alt={project.thumbnail.alt} width="960" height="540" loading="lazy" decoding="async" />
-  </button>
+    {project.demoRequiresSignIn && <span class="project-preview-label" aria-hidden="true">View screenshot</span>}
+  </a>
   <div>
     <h3>
       {project.repository ? (
@@ -23,6 +24,10 @@ const { project } = Astro.props;
     <ul class="tags" aria-label={`Tools and practices for ${project.name}`}>
       {project.tools.map((tool) => <li>{tool}</li>)}
     </ul>
-    {project.demo && <a class="project-demo text-link" href={project.demo}>Live demo<span class="sr-only"> for {project.name}</span></a>}
+    {project.demo && (
+      <a class="project-demo text-link" href={project.demo}>
+        {project.demoRequiresSignIn ? 'Open app (sign-in required)' : 'Live demo'}<span class="sr-only"> for {project.name}</span>
+      </a>
+    )}
   </div>
 </article>

@@ -7,9 +7,11 @@ export const profile = {
 };
 
 export type Project = {
+  slug: string;
   name: string;
   repository?: string;
   demo?: string;
+  demoRequiresSignIn?: boolean;
   kind: string;
   summary: string;
   contribution?: string;
@@ -19,6 +21,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'ai-harness',
     name: 'AI Harness',
     kind: 'Developer and QA assistant',
     summary: 'A local chat app for reviewing code, drafting QA checks, and previewing file changes before applying them.',
@@ -27,9 +30,11 @@ export const projects: Project[] = [
     thumbnail: { src: '/projects/ai-harness.jpg', alt: 'AI Harness showing three QA checks for preventing duplicate saves' },
   },
   {
+    slug: 'studyquest',
     name: 'StudyQuest',
     repository: 'https://github.com/Kailuu664/StudyQuest',
     demo: 'https://resulta-studyquest.vercel.app',
+    demoRequiresSignIn: true,
     kind: 'Learning platform',
     summary: 'Turns study materials into structured courses and quizzes.',
     contribution: 'I worked on quiz grading, input validation, and the flow from uploaded material to a course.',
@@ -37,6 +42,7 @@ export const projects: Project[] = [
     thumbnail: { src: '/projects/studyquest.webp', alt: 'StudyQuest welcome and sign-in screen' },
   },
   {
+    slug: 'datasort-factory',
     name: 'DataSort Factory',
     repository: 'https://github.com/Kailuu664/DataSort-Factory',
     kind: 'Educational game',
@@ -46,9 +52,11 @@ export const projects: Project[] = [
     thumbnail: { src: '/projects/datasort-factory.webp', alt: 'Numbered crates in the Bubble Sort level of DataSort Factory' },
   },
   {
+    slug: 'doctrack',
     name: 'UDM DocTrack',
     repository: 'https://github.com/Kailuu664/DocTrack',
     demo: 'https://resulta-doctrack.vercel.app',
+    demoRequiresSignIn: true,
     kind: 'Document management',
     summary: 'Helps university offices route, track, and find documents.',
     contribution: 'I built interfaces for routing, tracking, archiving, and searching documents.',
@@ -56,6 +64,7 @@ export const projects: Project[] = [
     thumbnail: { src: '/projects/doctrack.webp', alt: 'New Tracking Slip form in UDM DocTrack' },
   },
   {
+    slug: 'eventmanagement',
     name: 'EventManagement',
     repository: 'https://github.com/Kailuu664/EventManagement',
     demo: 'https://resulta-events.vercel.app',

@@ -263,6 +263,7 @@ main h3 { font-size: 1.125rem; font-weight: 670; line-height: 1.28; letter-spaci
 .project:hover, .project:focus-within { border-color: #69848f; }
 
 .project-preview {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -276,6 +277,19 @@ main h3 { font-size: 1.125rem; font-weight: 670; line-height: 1.28; letter-spaci
 
 .project-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .project-preview:hover { border-color: var(--accent); }
+
+.project-preview-label {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.24rem;
+  color: var(--ink);
+  background: #141a23;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
 .project-preview:focus-visible,
 .project-image-dialog button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 
@@ -304,6 +318,14 @@ html:has(.project-image-dialog[open]) { overflow: hidden; }
 }
 
 .project-image-header h2 { font-size: clamp(1rem, 2.5vw, 1.35rem); line-height: 1.25; }
+
+.project-preview-page {
+  width: min(calc(100% - 2rem), 74rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vw, 2.5rem);
+}
+
+.project-preview-page h1 { font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.25; }
 
 .project-image-dialog button {
   border: 0;
